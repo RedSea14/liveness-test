@@ -9,9 +9,16 @@ import Foundation
 
 extension URL {
     var hostWithPort: String {
+        let resolvedHost: String?
+        if #available(iOS 16, macOS 13, *) {
+            resolvedHost = self.host(percentEncoded: false)
+        } else {
+            resolvedHost = host
+        }
+
         let value: String
 
-        switch (host, port) {
+        switch (resolvedHost, port) {
         case (.some(let host), .some(let port)):
             value = "\(host):\(String(port))"
 

@@ -321,11 +321,11 @@ struct SigV4Signer {
         + "&X-Amz-Expires=\(expires)"
         + "&X-Amz-SignedHeaders=\(signedHeaders)"
         + (credential.sessionToken
-            .map { "&X-Amz-Security-Token=\($0)" } ?? "")
+            .map { "&X-Amz-Security-Token=\(PercentEncoding.uri.encode($0))" } ?? "")
 
         let sorted = canonicalQueryString.split(separator: "&")
             .map {
-                String($0).split(separator: "=")
+                String($0).split(separator: "=", maxSplits: 1)
                     .map(String.init)
                     .map(PercentEncoding.uri.encode)
                     .joined(separator: "=")
